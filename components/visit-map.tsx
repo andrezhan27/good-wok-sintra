@@ -1,0 +1,19 @@
+"use client";
+
+import { mapEmbedUrl } from "@/lib/site-data";
+import { useLanguage } from "./language";
+
+export function VisitMap() {
+  const { t } = useLanguage();
+
+  return (
+    <iframe
+      className="visit-map"
+      src={mapEmbedUrl}
+      title={t.mapTitle}
+      allowFullScreen
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  );
+}
