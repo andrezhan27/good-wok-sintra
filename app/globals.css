@@ -738,10 +738,39 @@ a.review-name { text-decoration: underline; width: fit-content; }
 }
 
 .pricing-panel thead th { padding-block: .45rem; }
-.pricing-panel tbody tr { border-bottom: 1px solid var(--color-line); }
-.pricing-panel tbody th { font-weight: 550; }
+.pricing-panel tbody tr:last-child { border-bottom: 1px solid var(--color-line); }
 .pricing-panel tbody th,
 .pricing-panel td { padding-block: .8rem; }
+
+.pricing-panel tbody tr:not(:last-child) > * { padding-bottom: .55rem; }
+
+.pricing-schedules {
+  display: grid;
+  gap: .55rem;
+}
+
+.pricing-days,
+.pricing-meal { display: block; }
+
+.pricing-days {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pricing-meal {
+  margin-top: .14rem;
+  color: var(--color-accent);
+  font-size: .875rem;
+  font-weight: 550;
+}
+
+.pricing-panel .children-price > * {
+  padding-top: 0;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.pricing-panel .children-price th { font-weight: 550; }
 
 .pricing-panel th:last-child,
 .pricing-panel td:last-child {
@@ -751,6 +780,7 @@ a.review-name { text-decoration: underline; width: fit-content; }
 }
 
 .pricing-panel td {
+  vertical-align: middle;
   color: var(--color-midnight);
   font-size: 1.125rem;
   font-weight: 700;

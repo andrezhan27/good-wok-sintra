@@ -12,15 +12,34 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
 
 export const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3110.4794786068064!2d-9.357364224022739!3d38.7756411717503!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ecf004021d795%3A0x7fadd3aefb1c583!2sGood%20WOK(Sintra)!5e0!3m2!1sen!2spt!4v1795698495661!5m2!1sen!2spt";
 
-export const pricing: readonly { label: Localized; euros: number }[] = [
-  { label: { "pt-PT": "Almoço, segunda a sexta", en: "Lunch, Monday to Friday" }, euros: 18 },
-  { label: { "pt-PT": "Jantar, segunda a quinta", en: "Dinner, Monday to Thursday" }, euros: 19 },
+type BuffetSchedule = { days: Localized; meal: "lunch" | "dinner" | "lunchAndDinner" };
+
+export const pricing: readonly {
+  schedules: readonly BuffetSchedule[];
+  euros: number;
+  childrenEuros: number;
+}[] = [
   {
-    label: { "pt-PT": "Jantar de sexta, fins de semana e feriados", en: "Friday dinner, weekends and public holidays" },
-    euros: 20,
+    schedules: [{ days: { "pt-PT": "Segunda a sexta", en: "Monday to Friday" }, meal: "lunch" }],
+    euros: 14.95,
+    childrenEuros: 7.95,
   },
-  { label: { "pt-PT": "Crianças", en: "Children" }, euros: 10 },
+  {
+    schedules: [{ days: { "pt-PT": "Segunda a quinta", en: "Monday to Thursday" }, meal: "dinner" }],
+    euros: 19.95,
+    childrenEuros: 9.95,
+  },
+  {
+    schedules: [
+      { days: { "pt-PT": "Sexta-feira", en: "Friday" }, meal: "dinner" },
+      { days: { "pt-PT": "Fins de semana e feriados", en: "Weekends and public holidays" }, meal: "lunchAndDinner" },
+    ],
+    euros: 20.95,
+    childrenEuros: 9.95,
+  },
 ];
+
+export const takeawayEuros = 7.50;
 
 export function httpUrl(value: unknown) {
   if (typeof value !== "string" || !/^https?:\/\//i.test(value.trim())) return undefined;
