@@ -602,8 +602,7 @@ a.review-name { text-decoration: underline; width: fit-content; }
   aspect-ratio: 4 / 3;
 }
 
-.space-photo:first-child,
-.space-photo:last-child { grid-column: span 2; }
+.space-photo:first-child { grid-column: span 2; }
 
 @container (min-width: 44rem) {
   .space-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }

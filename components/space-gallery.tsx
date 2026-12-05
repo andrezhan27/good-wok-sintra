@@ -16,7 +16,7 @@ export function SpaceGallery() {
           <figure className="photo-frame space-photo" data-reveal key={asset.src}>
             <LocalizedPhoto
               {...asset}
-              sizes={`(min-width: 84rem) ${index === 3 || index === 4 ? 595 : 395}px, (min-width: 49rem) ${index === 3 || index === 4 ? 45 : 30}vw, ${index === 0 || index === 7 ? 90 : 44}vw`}
+              sizes={`(min-width: 84rem) ${index >= 3 ? 595 : 395}px, (min-width: 49rem) ${index >= 3 ? 45 : 30}vw, ${index === 0 ? 90 : 44}vw`}
             />
           </figure>
         ))}

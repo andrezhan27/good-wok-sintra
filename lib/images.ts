@@ -40,9 +40,6 @@ export const images = {
     { src: "/images/space-3.webp", ...interior, position: "32% 64%", alt: { "pt-PT": "Árvore florida entre as mesas da sala", en: "Blossom tree between the dining room tables" } },
     { src: "/images/space-4.webp", ...interior, position: "50% 41%", alt: { "pt-PT": "Ilha do buffet sob o teto ondulado", en: "Buffet island beneath the curved ceiling" } },
     { src: "/images/space-5.webp", ...interior, position: "53% 44%", alt: { "pt-PT": "Balcão de fritos sob os anéis de luz", en: "Fried food counter under rings of light" } },
-    { src: "/images/space-6.webp", ...interior, position: "76% 54%", alt: { "pt-PT": "Bancos junto às janelas e ramos floridos", en: "Seating by the windows and flowering branches" } },
-    { src: "/images/space-7.webp", ...interior, position: "73% 22%", alt: { "pt-PT": "Pormenor do teto e da iluminação sobre o buffet", en: "Ceiling and lighting detail above the buffet" } },
-    { src: "/images/space-8.webp", ...interior, position: "79% 65%", alt: { "pt-PT": "Balcão do buffet com acabamentos em madeira e azulejo", en: "Buffet counter with wood and tile finishes" } },
   ] satisfies Photo[],
   menu: [
     { src: "/images/menu-1.webp", label: { "pt-PT": "Sushi", en: "Sushi" }, position: "50% 52%" },
