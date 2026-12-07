@@ -19,15 +19,16 @@ Import the GitHub repository into Vercel and select the Next.js preset. Copy `.e
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_RESERVATION_URL` | Valid HTTP(S) booking URL used by every reservation button. An empty or invalid value routes bookings to `tel:+351219250812`. Redeploy after changing it. |
 | `SUPABASE_URL` | Supabase project URL, used on the server. |
 | `SUPABASE_ANON_KEY` | Server-side configuration for the Supabase anon key. The anon role needs permission to read the existing restaurant row and its two legal URL fields. |
 
 The server reads only `terms_and_conditions_url` and `privacy_policy_url` from `restaurants` for `id = goodwoksintra`, with hourly revalidation. Each legal link appears only when its own HTTP(S) URL is available. The complaints book works independently.
 
+Reservation buttons link to `/reservation`, which embeds the Intelis booking widget.
+
 ## Images and content
 
-- Published images are in `public/images`. Update the typed paths, dimensions, localized alt text or crop positions in `lib/images.ts`. The supplied dining room photos were converted to WebP and the white logos retain their PNG transparency. Original uploads remain locally in the ignored `image-sources` directory. The gallery shows five distinct photographs in the supplied numeric order.
+- Published images are in `public/images`. Update the typed paths, dimensions, localized alt text or crop positions in `lib/images.ts`. The supplied dining room photos were converted to WebP and the white logos retain their PNG transparency. Original uploads remain locally in the ignored `image-sources` directory. The gallery shows five distinct photographs, with the two buffet photos in separate rows.
 - When replacing the hero photos, update their smaller WebP variants in `lib/images.ts` as well. The browser chooses one portrait or landscape file for its viewport and screen density.
 - `menu-1.webp` through `menu-6.webp` are six temporary images generated with built-in ImageGen. The shared prompt and six subjects are below. Replace the images with restaurant photography when available. The bilingual labels and file paths are together in `lib/images.ts`.
 - `good-wok-hero-wordmark.png` is a built-in ImageGen variation of the supplied white wordmark and emblem. The prompt asks to replace the first G in “GOOD WOK” with the emblem at cap height, preserve the remaining geometric lettering and spacing, and keep the background transparent.

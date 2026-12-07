@@ -12,6 +12,9 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
 
 export const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3110.4794786068064!2d-9.357364224022739!3d38.7756411717503!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ecf004021d795%3A0x7fadd3aefb1c583!2sGood%20WOK(Sintra)!5e0!3m2!1sen!2spt!4v1795698495661!5m2!1sen!2spt";
 
+export const bookingHref = "/reservation";
+export const reservationWidgetUrl = "https://reserve.intelis.pt/goodwoksintra";
+
 type BuffetSchedule = { days: Localized; meal: "lunch" | "dinner" | "lunchAndDinner" };
 
 export const pricing: readonly {
@@ -53,5 +56,3 @@ export function httpUrl(value: unknown) {
     return undefined;
   }
 }
-
-export const bookingHref = httpUrl(process.env.NEXT_PUBLIC_RESERVATION_URL) ?? restaurant.phoneHref;

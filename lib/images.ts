@@ -37,9 +37,9 @@ export const images = {
   space: [
     { src: "/images/space-1.webp", ...interior, position: "35% 50%", alt: { "pt-PT": "Passagem junto ao buffet e à divisória de vidro turquesa", en: "Walkway by the buffet and turquoise glass divider" } },
     { src: "/images/space-2.webp", ...interior, position: "56% 55%", alt: { "pt-PT": "Zona de estar junto às janelas panorâmicas", en: "Lounge beside the panoramic windows" } },
-    { src: "/images/space-3.webp", ...interior, position: "32% 64%", alt: { "pt-PT": "Árvore florida entre as mesas da sala", en: "Blossom tree between the dining room tables" } },
     { src: "/images/space-4.webp", ...interior, position: "50% 41%", alt: { "pt-PT": "Ilha do buffet sob o teto ondulado", en: "Buffet island beneath the curved ceiling" } },
     { src: "/images/space-5.webp", ...interior, position: "53% 44%", alt: { "pt-PT": "Balcão de fritos sob os anéis de luz", en: "Fried food counter under rings of light" } },
+    { src: "/images/space-3.webp", ...interior, position: "32% 64%", alt: { "pt-PT": "Árvore florida entre as mesas da sala", en: "Blossom tree between the dining room tables" } },
   ] satisfies Photo[],
   menu: [
     { src: "/images/menu-1.webp", label: { "pt-PT": "Sushi", en: "Sushi" }, position: "50% 52%" },
