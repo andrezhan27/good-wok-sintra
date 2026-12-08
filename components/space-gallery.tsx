@@ -12,14 +12,18 @@ export function SpaceGallery() {
         <p className="section-intro"><Text id="spaceIntro" /></p>
       </div>
       <div className="space-grid">
-        {images.space.map((asset, index) => (
-          <figure className="photo-frame space-photo" data-reveal key={asset.src}>
-            <LocalizedPhoto
-              {...asset}
-              sizes={`(min-width: 84rem) ${index >= 3 ? 595 : 395}px, (min-width: 49rem) ${index >= 3 ? 45 : 30}vw, ${index === 0 ? 90 : 44}vw`}
-            />
-          </figure>
-        ))}
+        {images.space.map((asset, index) => {
+          const wideOnDesktop = index < 3;
+
+          return (
+            <figure className="photo-frame space-photo" data-reveal key={asset.src}>
+              <LocalizedPhoto
+                {...asset}
+                sizes={`(min-width: 84rem) ${wideOnDesktop ? 395 : 290}px, (min-width: 49rem) ${wideOnDesktop ? 30 : 22}vw, ${index === 0 ? 90 : 44}vw`}
+              />
+            </figure>
+          );
+        })}
       </div>
     </section>
   );

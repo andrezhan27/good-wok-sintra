@@ -28,11 +28,11 @@ Reservation buttons link to `/reservation`, which embeds the Intelis booking wid
 
 ## Images and content
 
-- Published images are in `public/images`. Update the typed paths, dimensions, localized alt text or crop positions in `lib/images.ts`. The supplied dining room photos were converted to WebP and the white logos retain their PNG transparency. Original uploads remain locally in the ignored `image-sources` directory. The gallery shows five distinct photographs, with the two buffet photos in separate rows.
+- Published images are in `public/images`. Update the typed paths, dimensions, localized alt text or crop positions in `lib/images.ts`. The space gallery uses landscape 4:3 WebP photos, including retouched shots of the buffet aisle and hot counter.
 - When replacing the hero photos, update their smaller WebP variants in `lib/images.ts` as well. The browser chooses one portrait or landscape file for its viewport and screen density.
 - `menu-1.webp` through `menu-6.webp` are six temporary images generated with built-in ImageGen. The shared prompt and six subjects are below. Replace the images with restaurant photography when available. The bilingual labels and file paths are together in `lib/images.ts`.
-- `good-wok-hero-wordmark.png` is a built-in ImageGen variation of the supplied white wordmark and emblem. The prompt asks to replace the first G in “GOOD WOK” with the emblem at cap height, preserve the remaining geometric lettering and spacing, and keep the background transparent.
-- The cards in `lib/reviews.ts` are labelled examples. Replace them with reviews you have permission to publish, including the rating, display name, and original URL where available. Remove the `sample` flag from verified entries.
+- `good-wok-hero-wordmark.png` combines the supplied green emblem with the existing white lettering. The same emblem appears on a dark background in `app/favicon.ico` and `app/icon.png`.
+- The carousel displays selected five-star Google Maps review excerpts from `lib/reviews.ts` with the reviewers’ display names. Translated excerpts are labelled, and the section links to the full Google Maps reviews.
 - Edit prices and restaurant details in `lib/site-data.ts`. Site copy is in `lib/copy.ts`.
 
 ### Menu image prompts

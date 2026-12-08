@@ -1,36 +1,43 @@
-import type { Localized } from "./copy";
+import type { Language, Localized } from "./copy";
+
+export const googleReviewsUrl = "https://www.google.com/maps/place/Good+WOK(Sintra)/@38.7756211,-9.3546491,15z/data=!4m8!3m7!1s0xd1ecf004021d795:0x7fadd3aefb1c583!8m2!3d38.7756412!4d-9.3547893!9m1!1b1!16s%2Fg%2F11_1nfz9zd";
 
 type Review = {
   quote: Localized;
-  rating: 1 | 2 | 3 | 4 | 5;
-  displayName: string | Localized;
-  sample?: boolean;
-  sourceUrl?: string;
+  rating: 5;
+  displayName: string;
+  originalLanguage: Language;
 };
 
 export const reviews: readonly Review[] = [
   {
-    quote: { "pt-PT": "Uma sala luminosa e agradável para almoçar.", en: "A bright, welcoming room for lunch." },
+    quote: {
+      "pt-PT": "Restaurante bonito, com muitas opções e atendimento simpático",
+      en: "Beautiful restaurant with lots of options and friendly service",
+    },
     rating: 5,
-    displayName: { "pt-PT": "Exemplo A", en: "Example A" },
-    sample: true,
+    displayName: "Claire",
+    originalLanguage: "en",
   },
   {
-    quote: { "pt-PT": "Gostámos de poder experimentar um pouco de tudo.", en: "We liked being able to try a bit of everything." },
+    quote: {
+      "pt-PT": "Ótimo buffet, com uma grande variedade de opções…",
+      en: "Great buffet with a wide variety of options…",
+    },
     rating: 5,
-    displayName: { "pt-PT": "Exemplo B", en: "Example B" },
-    sample: true,
+    displayName: "Swostik Shrestha",
+    originalLanguage: "en",
   },
   {
-    quote: { "pt-PT": "Uma boa opção para jantar com amigos.", en: "A good spot for dinner with friends." },
-    rating: 4,
-    displayName: { "pt-PT": "Exemplo C", en: "Example C" },
-    sample: true,
+    quote: { "pt-PT": "… Comida asiatica e tradicional Portuguesa.", en: "… Asian and traditional Portuguese food." },
+    rating: 5,
+    displayName: "er jun he",
+    originalLanguage: "pt-PT",
   },
   {
-    quote: { "pt-PT": "O sushi e as sobremesas foram os nossos favoritos.", en: "The sushi and desserts were our favourites." },
+    quote: { "pt-PT": "Espaço agradável", en: "Nice Place" },
     rating: 5,
-    displayName: { "pt-PT": "Exemplo D", en: "Example D" },
-    sample: true,
+    displayName: "Silva Tiago",
+    originalLanguage: "en",
   },
 ];

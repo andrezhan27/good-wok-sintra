@@ -2,8 +2,7 @@
 
 import { CalendarDays, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { sectionLinks } from "@/lib/copy";
-import { bookingHref } from "@/lib/site-data";
+import { bookingHref, sectionLinks } from "@/lib/site-data";
 import { Brand } from "./brand";
 import { LanguageToggle, useLanguage } from "./language";
 
@@ -51,7 +50,7 @@ export function Navbar({ variant = "home" }: { variant?: "home" | "reservation" 
         <div className="nav-inner shell">
           <Brand href={isReservation ? "/" : undefined} onClick={closeMenu} />
           <nav className="desktop-nav" aria-label={t.nav}>
-            {sectionLinks.map(({ href, label }) => <a key={href} href={`${sectionPath}${href}`}>{t[label]}</a>)}
+            {sectionLinks.map(({ href, label }) => <a key={label} href={`${sectionPath}${href}`}>{t[label]}</a>)}
           </nav>
           <div className="nav-actions">
             <LanguageToggle />
@@ -73,7 +72,7 @@ export function Navbar({ variant = "home" }: { variant?: "home" | "reservation" 
           </div>
         </div>
         <nav id="mobile-navigation" className="mobile-nav shell" hidden={!open} aria-label={t.nav}>
-          {sectionLinks.map(({ href, label }) => <a key={href} href={`${sectionPath}${href}`} onClick={closeMenu}>{t[label]}</a>)}
+          {sectionLinks.map(({ href, label }) => <a key={label} href={`${sectionPath}${href}`} onClick={closeMenu}>{t[label]}</a>)}
           <a className="button button-primary booking-button" href={bookingHref} aria-current={isReservation ? "page" : undefined} onClick={closeMenu}>
             <CalendarDays aria-hidden="true" size={17} />
             {t.book}

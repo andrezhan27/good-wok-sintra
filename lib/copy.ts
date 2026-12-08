@@ -17,9 +17,9 @@ const pt = {
   reserveTitle: "À mesa no Good Wok",
   discover: "Descobrir",
   heroNote: "Buffet asiático · Abrunheira, Sintra",
-  reviews: "Avaliações",
-  sampleReview: "Avaliação de exemplo",
-  reviewSource: "Ver avaliação original",
+  reviews: "Avaliações de 5 estrelas",
+  reviewTranslation: "Tradução",
+  reviewSource: "Todas as avaliações no Google Maps",
   spaceTitle: "O nosso espaço",
   spaceIntro: "Luz natural, cores quentes e uma sala ampla para uma refeição em boa companhia.",
   menuTitle: "Explore o buffet",
@@ -70,9 +70,9 @@ export const copy: Record<Language, Dictionary> = {
     reserveTitle: "Join us at Good Wok",
     discover: "Discover",
     heroNote: "Asian buffet · Abrunheira, Sintra",
-    reviews: "Reviews",
-    sampleReview: "Sample review",
-    reviewSource: "Read original review",
+    reviews: "Five-star reviews",
+    reviewTranslation: "Translation",
+    reviewSource: "All reviews on Google Maps",
     spaceTitle: "Our space",
     spaceIntro: "Natural light, warm colours and a spacious dining room for a meal in good company.",
     menuTitle: "Explore the buffet",
@@ -103,10 +103,3 @@ export const copy: Record<Language, Dictionary> = {
     skip: "Skip to content",
   },
 };
-
-export const sectionLinks = [
-  { href: "#espaco", label: "space" },
-  { href: "#menu", label: "menu" },
-  { href: "#precos", label: "prices" },
-  { href: "#informacoes", label: "info" },
-] as const satisfies readonly { href: string; label: CopyKey }[];

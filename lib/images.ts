@@ -35,11 +35,13 @@ export const images = {
     alt: { "pt-PT": "Árvore de flores cor-de-rosa junto às janelas da sala", en: "Pink blossom tree beside the dining room windows" },
   } satisfies Photo,
   space: [
-    { src: "/images/space-1.webp", ...interior, position: "35% 50%", alt: { "pt-PT": "Passagem junto ao buffet e à divisória de vidro turquesa", en: "Walkway by the buffet and turquoise glass divider" } },
-    { src: "/images/space-2.webp", ...interior, position: "56% 55%", alt: { "pt-PT": "Zona de estar junto às janelas panorâmicas", en: "Lounge beside the panoramic windows" } },
-    { src: "/images/space-4.webp", ...interior, position: "50% 41%", alt: { "pt-PT": "Ilha do buffet sob o teto ondulado", en: "Buffet island beneath the curved ceiling" } },
-    { src: "/images/space-5.webp", ...interior, position: "53% 44%", alt: { "pt-PT": "Balcão de fritos sob os anéis de luz", en: "Fried food counter under rings of light" } },
-    { src: "/images/space-3.webp", ...interior, position: "32% 64%", alt: { "pt-PT": "Árvore florida entre as mesas da sala", en: "Blossom tree between the dining room tables" } },
+    { src: "/images/space-sushi-counter.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Balcão de sushi com lanternas de papel e luzes circulares", en: "Sushi counter with paper lanterns and circular ceiling lights" } },
+    { src: "/images/space-buffet-aisle.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Corredor entre os balcões do buffet com pavimento geométrico", en: "Patterned tile aisle between the buffet counters" } },
+    { src: "/images/space-gold-lights.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Mesas da sala com cadeiras laranja sob candeeiros dourados", en: "Dining tables with orange chairs beneath gold pendant lights" } },
+    { src: "/images/space-curved-booths.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Bancos curvos e mesas redondas sob luzes circulares brancas", en: "Curved booths and round tables beneath white ring lights" } },
+    { src: "/images/space-hot-buffet.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Balcão de pratos quentes com lâmpadas de cobre", en: "Hot buffet counter under copper heat lamps" } },
+    { src: "/images/space-dessert-counter.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Balcão de frutas e sobremesas com taças coloridas", en: "Fruit and dessert counter with colorful bowls" } },
+    { src: "/images/space-blossom-dining.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Mesas postas sob a árvore de flores cor-de-rosa", en: "Laid dining tables beneath the pink blossom tree" } },
   ] satisfies Photo[],
   menu: [
     { src: "/images/menu-1.webp", label: { "pt-PT": "Sushi", en: "Sushi" }, position: "50% 52%" },

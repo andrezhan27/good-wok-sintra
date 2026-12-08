@@ -1,3 +1,4 @@
+import { showBuffetCategories } from "@/lib/site-data";
 import { Text } from "./language";
 import { MenuCarousel } from "./menu-carousel";
 import { ReservationCard } from "./reservation-card";
@@ -14,7 +15,7 @@ export function MenuSection() {
           </div>
           <p className="section-intro"><Text id="menuIntro" /></p>
         </div>
-        <MenuCarousel />
+        {showBuffetCategories && <MenuCarousel />}
         <div className="pricing-and-reservation">
           <PriceTable />
           <ReservationCard />
