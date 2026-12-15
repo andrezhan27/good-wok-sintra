@@ -45,7 +45,7 @@ export function ContactSection() {
           </a>
         </div>
         <figure className="photo-frame contact-photo" data-reveal>
-          <LocalizedPhoto {...images.contact} sizes="(min-width: 80rem) 650px, (min-width: 56rem) 52vw, 92vw" />
+          <LocalizedPhoto {...images.contact} unoptimized />
         </figure>
       </div>
       <VisitMap />

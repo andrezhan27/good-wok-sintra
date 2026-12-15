@@ -6,33 +6,34 @@ type ImageAsset = {
   height: number;
 };
 
-type HeroAsset = ImageAsset & { variants: readonly ImageAsset[] };
 type Photo = ImageAsset & { alt: Localized; position: string };
-type MenuImage = { src: ImageAsset["src"]; label: Localized; position: string };
+type MenuPhoto = { src: ImageAsset["src"]; alt: Localized };
+type MenuCategory = { label: Localized; photos: readonly MenuPhoto[] };
+
+function menuPhoto(file: string, pt: string, en: string): MenuPhoto {
+  return { src: `/images/menu/${file}.webp`, alt: { "pt-PT": pt, en } };
+}
 
 const interior = { width: 1448, height: 1086 };
+const reservation = { src: "/images/reserve-card.webp", width: 1086, height: 1448 } as const;
 
 export const images = {
   wordmark: { src: "/images/good-wok-hero-wordmark.png", width: 1280, height: 178 },
   heroDesktop: {
     src: "/images/hero-desktop.webp",
-    ...interior,
-    variants: [{ src: "/images/hero-desktop-1040.webp", width: 1040, height: 780 }],
+    width: 1672,
+    height: 941,
   },
   heroMobile: {
     src: "/images/hero-mobile.webp",
-    width: 941,
-    height: 1672,
-    variants: [
-      { src: "/images/hero-mobile-480.webp", width: 480, height: 853 },
-      { src: "/images/hero-mobile-800.webp", width: 800, height: 1421 },
-    ],
+    width: 1086,
+    height: 1448,
   },
-  reservation: { src: "/images/reserve-card.webp", ...interior },
+  reservation,
   social: { src: "/images/hero-social.jpg", ...interior },
   contact: {
-    src: "/images/contact-section.webp", ...interior, position: "45% 53%",
-    alt: { "pt-PT": "Árvore de flores cor-de-rosa junto às janelas da sala", en: "Pink blossom tree beside the dining room windows" },
+    ...reservation, position: "50% 49%",
+    alt: { "pt-PT": "Sala de jantar com uma árvore de flores cor-de-rosa e mesas postas", en: "Dining room with a pink blossom tree and laid tables" },
   } satisfies Photo,
   space: [
     { src: "/images/space-sushi-counter.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Balcão de sushi com lanternas de papel e luzes circulares", en: "Sushi counter with paper lanterns and circular ceiling lights" } },
@@ -44,20 +45,69 @@ export const images = {
     { src: "/images/space-blossom-dining.webp", ...interior, position: "50% 50%", alt: { "pt-PT": "Mesas postas sob a árvore de flores cor-de-rosa", en: "Laid dining tables beneath the pink blossom tree" } },
   ] satisfies Photo[],
   menu: [
-    { src: "/images/menu-1.webp", label: { "pt-PT": "Sushi", en: "Sushi" }, position: "50% 52%" },
-    { src: "/images/menu-2.webp", label: { "pt-PT": "Wok", en: "Wok" }, position: "50% 50%" },
-    { src: "/images/menu-3.webp", label: { "pt-PT": "Fritos", en: "Fried" }, position: "50% 52%" },
-    { src: "/images/menu-4.webp", label: { "pt-PT": "Teppanyaki", en: "Teppanyaki" }, position: "50% 50%" },
-    { src: "/images/menu-5.webp", label: { "pt-PT": "Marisco", en: "Seafood" }, position: "51% 52%" },
-    { src: "/images/menu-6.webp", label: { "pt-PT": "Sobremesas", en: "Desserts" }, position: "49% 52%" },
-  ] satisfies MenuImage[],
+    {
+      label: { "pt-PT": "Sushi", en: "Sushi" },
+      photos: [
+        menuPhoto("sushi", "Sashimi de salmão e atum em travessas azuis", "Salmon and tuna sashimi on blue platters"),
+        menuPhoto("sushi-2", "Tabuleiros de rolos de sushi", "Trays of sushi rolls"),
+        menuPhoto("sushi-3", "Seleção de sushi com nigiri de salmão", "Assorted sushi with salmon nigiri"),
+        menuPhoto("sushi-4", "Rolos de sushi alinhados em tábuas escuras", "Sushi rolls lined up on dark boards"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Wok e salteados", en: "Wok & stir-fries" },
+      photos: [
+        menuPhoto("salteado-2", "Balcão de salteados com legumes e pratos quentes", "Stir-fry counter with vegetables and hot dishes"),
+        menuPhoto("salteado-1", "Travessas de pratos quentes com ervas frescas", "Hot buffet dishes garnished with fresh herbs"),
+        menuPhoto("salteado-3", "Salteados com cogumelos e legumes", "Stir-fried dishes with mushrooms and vegetables"),
+        menuPhoto("salteado-4", "Travessas de pratos quentes com mexilhões junto ao balcão", "Trays of hot dishes with mussels at the buffet counter"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Grelhados", en: "Grill" },
+      photos: [
+        menuPhoto("grelhado", "Carnes dispostas no balcão dos grelhados", "Meats laid out at the grill counter"),
+        menuPhoto("grelhado-2", "Camarões e outros ingredientes para grelhar", "Prawns and other ingredients ready for the grill"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Marisco", en: "Seafood" },
+      photos: [
+        menuPhoto("marisco", "Travessa de camarão junto ao jardim vertical", "Prawn platter beside the vertical garden"),
+        menuPhoto("marisco-2", "Travessas de marisco ao longo do balcão", "Seafood platters along the buffet counter"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Fritos", en: "Fried favourites" },
+      photos: [
+        menuPhoto("fritos", "Tabuleiros de panados e outros fritos", "Trays of breaded and fried dishes"),
+        menuPhoto("fritos-2", "Batatas fritas e outros petiscos quentes", "Fries and other hot buffet snacks"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Presunto e queijos", en: "Cured ham & cheese" },
+      photos: [
+        menuPhoto("queijo", "Seleção de queijos no buffet", "Selection of cheeses at the buffet"),
+        menuPhoto("presunto", "Presunto fatiado no balcão", "Sliced cured ham at the buffet counter"),
+      ],
+    },
+    {
+      label: { "pt-PT": "Sobremesas", en: "Desserts" },
+      photos: [
+        menuPhoto("sobremesa-2", "Bolos e pastelaria no balcão de sobremesas", "Cakes and pastries at the dessert counter"),
+        menuPhoto("sobremesa", "Tabuleiros de sobremesas coloridas", "Trays of colourful desserts"),
+        menuPhoto("sobremesa-4", "Copos individuais de sobremesas e mousses", "Individual dessert and mousse cups"),
+        menuPhoto("sobremesa-5", "Taças de gomas e outros doces", "Bowls of gummy sweets and other sweets"),
+      ],
+    },
+  ] satisfies MenuCategory[],
 } as const satisfies {
   wordmark: ImageAsset;
-  heroDesktop: HeroAsset;
-  heroMobile: HeroAsset;
+  heroDesktop: ImageAsset;
+  heroMobile: ImageAsset;
   reservation: ImageAsset;
   social: ImageAsset;
   contact: Photo;
   space: readonly Photo[];
-  menu: readonly MenuImage[];
+  menu: readonly MenuCategory[];
 };

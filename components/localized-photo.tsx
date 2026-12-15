@@ -8,11 +8,12 @@ type Props = {
   src: string;
   alt: Localized;
   position: string;
-  sizes: string;
+  sizes?: string;
+  unoptimized?: boolean;
 };
 
-export function LocalizedPhoto({ src, alt, position, sizes }: Props) {
+export function LocalizedPhoto({ src, alt, position, sizes, unoptimized }: Props) {
   const { language } = useLanguage();
 
-  return <Image src={src} alt={alt[language]} fill sizes={sizes} style={{ objectPosition: position }} />;
+  return <Image src={src} alt={alt[language]} fill sizes={sizes} unoptimized={unoptimized} style={{ objectPosition: position }} />;
 }

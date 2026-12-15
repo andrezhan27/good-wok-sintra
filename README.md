@@ -29,19 +29,8 @@ Reservation buttons link to `/reservation`, which embeds the Intelis booking wid
 ## Images and content
 
 - Published images are in `public/images`. Update the typed paths, dimensions, localized alt text or crop positions in `lib/images.ts`. The space gallery uses landscape 4:3 WebP photos, including retouched shots of the buffet aisle and hot counter.
-- When replacing the hero photos, update their smaller WebP variants in `lib/images.ts` as well. The browser chooses one portrait or landscape file for its viewport and screen density.
-- `menu-1.webp` through `menu-6.webp` are six temporary images generated with built-in ImageGen. The shared prompt and six subjects are below. Replace the images with restaurant photography when available. The bilingual labels and file paths are together in `lib/images.ts`.
+- The hero uses one full-size WebP per crop. The browser chooses the portrait or landscape image based on viewport width.
+- The buffet gallery uses restaurant photography from `public/images/menu`. The categories and bilingual image descriptions are in `lib/images.ts`.
 - `good-wok-hero-wordmark.png` combines the supplied green emblem with the existing white lettering. The same emblem appears on a dark background in `app/favicon.ico` and `app/icon.png`.
 - The carousel displays selected five-star Google Maps review excerpts from `lib/reviews.ts` with the reviewers’ display names. Translated excerpts are labelled, and the section links to the full Google Maps reviews.
 - Edit prices and restaurant details in `lib/site-data.ts`. Site copy is in `lib/copy.ts`.
-
-### Menu image prompts
-
-Photorealistic editorial food photograph for Good Wok Sintra buffet website. Landscape 3:2 frame, 45-degree close shot, one matte dark ceramic plate centered, food centrally contained within the middle 55% so narrow centre crops work, charcoal brown table, no people or lettering. Warm copper side lighting from upper left, naturally deep shadows, dark restaurant atmosphere and crisp appetizing realistic detail.
-
-1. Centered assortment of salmon nigiri, tuna nigiri and small maki rolls, neatly plated.
-2. High-sided black bowl of wok-tossed noodles with bok choy, red peppers and vegetables, centered.
-3. A small abundant plate of golden spring rolls, panko prawns and vegetable tempura.
-4. Sliced grilled teppanyaki steak with charred peppers, mushrooms and onions.
-5. Grilled whole prawns and mussels with lemon on dark ceramic.
-6. Small slices of chocolate cake, fruit tartlets and berries on dark ceramic.

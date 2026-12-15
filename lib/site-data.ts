@@ -15,11 +15,9 @@ export const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!
 export const bookingHref = "/reservation";
 export const reservationWidgetUrl = "https://reserve.intelis.pt/goodwoksintra";
 
-export const showBuffetCategories = false;
-
 export const sectionLinks = [
   { href: "#espaco", label: "space" },
-  { href: showBuffetCategories ? "#menu" : "#precos", label: "menu" },
+  { href: "#menu", label: "menu" },
   { href: "#precos", label: "prices" },
   { href: "#informacoes", label: "info" },
 ] as const satisfies readonly { href: string; label: CopyKey }[];

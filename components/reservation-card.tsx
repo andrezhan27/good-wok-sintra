@@ -12,7 +12,7 @@ export function ReservationCard() {
           src={images.reservation.src}
           alt=""
           fill
-          sizes="(min-width: 60rem) 450px, (min-width: 44rem) 46vw, 90vw"
+          unoptimized
         />
       </div>
       <div className="reservation-content">

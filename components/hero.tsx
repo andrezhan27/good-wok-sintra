@@ -4,10 +4,6 @@ import { images } from "@/lib/images";
 import { HeroBooking } from "./hero-booking";
 import { Text } from "./language";
 
-function sourceSet({ variants, src, width }: (typeof images)["heroDesktop" | "heroMobile"]) {
-  return [...variants, { src, width }].map((image) => `${image.src} ${image.width}w`).join(", ");
-}
-
 export function Hero() {
   const { heroDesktop, heroMobile } = images;
 
@@ -15,12 +11,10 @@ export function Hero() {
     <div className="hero-backdrop">
       <section className="hero" aria-labelledby="hero-title">
         <picture className="hero-picture">
-          <source media="(min-width: 48rem)" srcSet={sourceSet(heroDesktop)} sizes="100vw" width={heroDesktop.width} height={heroDesktop.height} />
+          <source media="(min-width: 48rem)" srcSet={heroDesktop.src} width={heroDesktop.width} height={heroDesktop.height} />
           {/* A single art-directed request via the native picture element. */}
           <img
             src={heroMobile.src}
-            srcSet={sourceSet(heroMobile)}
-            sizes="100vw"
             width={heroMobile.width}
             height={heroMobile.height}
             alt=""
