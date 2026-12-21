@@ -24,7 +24,7 @@ Import the GitHub repository into Vercel and select the Next.js preset. Copy `.e
 
 The server reads only `terms_and_conditions_url` and `privacy_policy_url` from `restaurants` for `id = goodwoksintra`, with hourly revalidation. Each legal link appears only when its own HTTP(S) URL is available. The complaints book works independently.
 
-Reservation buttons link to `/reservation`, which embeds the Intelis booking widget. During the festive period, `showReservationNotice` in `lib/site-data.ts` displays a phone reservation notice on both pages. Set it to `false` when the restaurant resumes online reservations.
+During the festive period, `showReservationNotice` in `lib/site-data.ts` directs reservation buttons to the restaurant phone number, shows a homepage banner and blocks the Intelis widget on `/reservation` with a permanent call notice. Set it to `false` to restore online booking and links to `/reservation`.
 
 ## Images and content
 

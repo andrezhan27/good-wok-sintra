@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { CalendarDays } from "lucide-react";
 import { images } from "@/lib/images";
+import { BookingLabel } from "./booking-label";
 import { bookingHref } from "@/lib/site-data";
 import { Text } from "./language";
 
@@ -18,8 +18,7 @@ export function ReservationCard() {
       <div className="reservation-content">
         <h3 className="display-title"><Text id="reserveTitle" /></h3>
         <a className="button button-primary booking-button" href={bookingHref}>
-          <CalendarDays size={17} aria-hidden="true" />
-          <Text id="book" />
+          <BookingLabel size={17} />
         </a>
       </div>
     </div>

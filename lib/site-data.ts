@@ -14,7 +14,7 @@ export const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!
 
 // Hide the notice when the restaurant confirms the January reopening.
 export const showReservationNotice = true;
-export const bookingHref = "/reservation";
+export const bookingHref = showReservationNotice ? restaurant.phoneHref : "/reservation";
 export const reservationWidgetUrl = "https://reserve.intelis.pt/goodwoksintra";
 
 export const sectionLinks = [

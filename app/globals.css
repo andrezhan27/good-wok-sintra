@@ -361,12 +361,39 @@ button { cursor: pointer; }
 }
 
 .reservation-main {
+  position: relative;
   flex: 1;
   min-height: 0;
 }
 
-.reservation-page .reservation-notice {
-  flex-shrink: 0;
+.reservation-main .reservation-notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  padding: 1rem;
+  background: rgb(23 45 58 / 55%);
+  backdrop-filter: blur(4px);
+}
+
+.reservation-main .reservation-notice-inner {
+  margin: auto;
+  width: min(100%, 28rem);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--color-midnight);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  gap: 1.25rem;
+}
+
+.reservation-main .reservation-notice a {
+  padding: .75rem 1.5rem;
+  border-radius: var(--button-radius);
+  background: var(--color-gold);
+  color: var(--color-midnight);
+  text-decoration: none;
 }
 
 .reservation-main iframe {

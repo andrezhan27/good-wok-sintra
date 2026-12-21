@@ -1,12 +1,10 @@
-import { CalendarDays } from "lucide-react";
+import { BookingLabel } from "./booking-label";
 import { bookingHref } from "@/lib/site-data";
-import { Text } from "./language";
 
 export function HeroBooking() {
   return (
     <a className="hero-booking button button-hero booking-button" href={bookingHref}>
-      <CalendarDays size={19} aria-hidden="true" />
-      <Text id="book" />
+      <BookingLabel size={19} />
     </a>
   );
 }
