@@ -3,8 +3,8 @@ import type { CopyKey, Localized } from "./copy";
 export const restaurant = {
   name: "Good Wok Sintra",
   address: "Rua Thilo Krassman 2, Abrunheira, 2710-089 Sintra",
-  phone: "219 250 812",
-  phoneHref: "tel:+351219250812",
+  phone: "927 882 688",
+  phoneHref: "tel:+351927882688",
   hours: { lunch: "12:00–15:00", dinner: "19:00–23:00" },
 } as const;
 
@@ -12,7 +12,10 @@ export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination
 
 export const mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3110.4794786068064!2d-9.357364224022739!3d38.7756411717503!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ecf004021d795%3A0x7fadd3aefb1c583!2sGood%20WOK(Sintra)!5e0!3m2!1sen!2spt!4v1795698495661!5m2!1sen!2spt";
 
-export const bookingHref = "/reservation";
+// Re-enable online reservations when the restaurant confirms the January reopening.
+export const onlineReservationsEnabled = false;
+export const bookingHref = onlineReservationsEnabled ? "/reservation" : restaurant.phoneHref;
+export const bookingLabel = onlineReservationsEnabled ? "book" : "bookByPhone";
 export const reservationWidgetUrl = "https://reserve.intelis.pt/goodwoksintra";
 
 export const sectionLinks = [

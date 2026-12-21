@@ -316,6 +316,38 @@ button { cursor: pointer; }
   .mobile-nav:not([hidden]) { display: none; }
 }
 
+.reservation-notice {
+  background: var(--color-midnight);
+  color: #fff5ec;
+  padding-block: .8rem;
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 550;
+  border-bottom: 1px solid #405461;
+}
+
+.reservation-notice-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem 1rem;
+}
+
+.reservation-notice a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2rem;
+  color: var(--color-gold);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+
+.reservation-notice a:focus-visible { outline-color: var(--color-gold); }
+
 .reservation-page {
   display: flex;
   flex-direction: column;
@@ -331,6 +363,11 @@ button { cursor: pointer; }
 .reservation-main {
   flex: 1;
   min-height: 0;
+}
+
+.reservation-main[data-phone-only="true"] {
+  display: grid;
+  align-content: start;
 }
 
 .reservation-main iframe {

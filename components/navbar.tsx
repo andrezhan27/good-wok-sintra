@@ -1,10 +1,12 @@
 "use client";
 
-import { CalendarDays, Menu, X } from "lucide-react";
+import { CalendarDays, Phone, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { bookingHref, sectionLinks } from "@/lib/site-data";
+import { bookingHref, bookingLabel, onlineReservationsEnabled, sectionLinks } from "@/lib/site-data";
 import { Brand } from "./brand";
 import { LanguageToggle, useLanguage } from "./language";
+
+const BookingIcon = onlineReservationsEnabled ? CalendarDays : Phone;
 
 export function Navbar({ variant = "home" }: { variant?: "home" | "reservation" }) {
   const [visible, setVisible] = useState(false);
@@ -54,9 +56,9 @@ export function Navbar({ variant = "home" }: { variant?: "home" | "reservation" 
           </nav>
           <div className="nav-actions">
             <LanguageToggle />
-            <a className="button button-primary booking-button nav-book" href={bookingHref} aria-current={isReservation ? "page" : undefined}>
-              <CalendarDays aria-hidden="true" size={16} />
-              {t.book}
+            <a className="button button-primary booking-button nav-book" href={bookingHref} aria-current={isReservation && onlineReservationsEnabled ? "page" : undefined}>
+              <BookingIcon aria-hidden="true" size={16} />
+              {t[bookingLabel]}
             </a>
             <button
               className="mobile-menu-button icon-button"
@@ -73,16 +75,16 @@ export function Navbar({ variant = "home" }: { variant?: "home" | "reservation" 
         </div>
         <nav id="mobile-navigation" className="mobile-nav shell" hidden={!open} aria-label={t.nav}>
           {sectionLinks.map(({ href, label }) => <a key={label} href={`${sectionPath}${href}`} onClick={closeMenu}>{t[label]}</a>)}
-          <a className="button button-primary booking-button" href={bookingHref} aria-current={isReservation ? "page" : undefined} onClick={closeMenu}>
-            <CalendarDays aria-hidden="true" size={17} />
-            {t.book}
+          <a className="button button-primary booking-button" href={bookingHref} aria-current={isReservation && onlineReservationsEnabled ? "page" : undefined} onClick={closeMenu}>
+            <BookingIcon aria-hidden="true" size={17} />
+            {t[bookingLabel]}
           </a>
         </nav>
       </header>
       {scrolled && (
         <a className="button button-primary booking-button floating-booking" href={bookingHref}>
-          <CalendarDays aria-hidden="true" size={17} />
-          {t.book}
+          <BookingIcon aria-hidden="true" size={17} />
+          {t[bookingLabel]}
         </a>
       )}
     </>

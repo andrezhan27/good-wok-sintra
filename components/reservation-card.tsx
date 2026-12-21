@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Phone } from "lucide-react";
 import { images } from "@/lib/images";
-import { bookingHref } from "@/lib/site-data";
+import { bookingHref, bookingLabel, onlineReservationsEnabled } from "@/lib/site-data";
 import { Text } from "./language";
+
+const BookingIcon = onlineReservationsEnabled ? CalendarDays : Phone;
 
 export function ReservationCard() {
   return (
@@ -18,8 +20,8 @@ export function ReservationCard() {
       <div className="reservation-content">
         <h3 className="display-title"><Text id="reserveTitle" /></h3>
         <a className="button button-primary booking-button" href={bookingHref}>
-          <CalendarDays size={17} aria-hidden="true" />
-          <Text id="book" />
+          <BookingIcon size={17} aria-hidden="true" />
+          <Text id={bookingLabel} />
         </a>
       </div>
     </div>
