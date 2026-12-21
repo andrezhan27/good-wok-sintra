@@ -365,9 +365,8 @@ button { cursor: pointer; }
   min-height: 0;
 }
 
-.reservation-main[data-phone-only="true"] {
-  display: grid;
-  align-content: start;
+.reservation-page .reservation-notice {
+  flex-shrink: 0;
 }
 
 .reservation-main iframe {

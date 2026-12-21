@@ -1,9 +1,9 @@
 import { Phone } from "lucide-react";
-import { onlineReservationsEnabled, restaurant } from "@/lib/site-data";
+import { showReservationNotice, restaurant } from "@/lib/site-data";
 import { Text } from "./language";
 
 export function ReservationNotice() {
-  if (onlineReservationsEnabled) return null;
+  if (!showReservationNotice) return null;
 
   return (
     <aside className="reservation-notice">
